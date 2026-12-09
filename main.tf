@@ -11,6 +11,15 @@ resource "aws_workspaces_workspace" "workspaces_workspaces" {
   user_volume_encryption_enabled = each.value.user_volume_encryption_enabled
   volume_encryption_key          = each.value.volume_encryption_key
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "workspace_properties" {
     for_each = each.value.workspace_properties != null ? [each.value.workspace_properties] : []
     content {

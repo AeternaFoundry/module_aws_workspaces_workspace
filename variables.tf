@@ -12,6 +12,10 @@ Optional:
     - tags_all
     - user_volume_encryption_enabled
     - volume_encryption_key
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - workspace_properties (block):
         - compute_type_name (optional)
         - root_volume_size_gib (optional)
@@ -30,6 +34,11 @@ EOT
     tags_all                       = optional(map(string))
     user_volume_encryption_enabled = optional(bool)
     volume_encryption_key          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     workspace_properties = optional(object({
       compute_type_name                         = optional(string)
       root_volume_size_gib                      = optional(number)
